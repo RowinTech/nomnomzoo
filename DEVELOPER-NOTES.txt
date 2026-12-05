@@ -1,0 +1,37 @@
+BUNNY BITES — HOW TO TURN ON REAL ADS AND COIN PURCHASES
+==========================================================
+
+The game already has the screens for both. They are switched off until
+you connect your own accounts, because money and ads must go to YOU.
+
+1) REWARDED ADS ("+50 free coins", up to 5 per day, online only)
+-----------------------------------------------------------------
+Right now the button gives a free bonus, and the screen says
+"Ads are not connected yet".
+
+To show real ads on the website / installed web app:
+  a. Sign up for Google AdSense (https://adsense.google.com) with your
+     GitHub Pages site and apply for "H5 Games Ads" (ads for web games).
+  b. When approved you get a publisher ID like  ca-pub-1234567890123456
+  c. Open index.html, search for   const AD_CLIENT='';
+     and put your ID inside the quotes:   const AD_CLIENT='ca-pub-1234567890123456';
+  d. Upload the new index.html to GitHub.
+The button then plays a real rewarded ad and gives the coins only after
+the ad is watched. Daily limit, midnight reset and the online check stay the same.
+
+For an app sold on Google Play, Google normally expects AdMob instead.
+That needs a native Android project — ask Claude to help when you get there.
+
+2) BUYING COINS WITH REAL MONEY (Shop → Coins)
+----------------------------------------------
+The packs (₱49 / ₱99 / ₱199 / ₱149 bundle) are example prices and show "Soon".
+Real purchases need:
+  a. A Google Play developer account and the app published on Google Play
+     (for example the APK/AAB made with PWABuilder).
+  b. In-app products created in Play Console (one per coin pack).
+  c. Google Play Billing connected to the game (through the Digital Goods API
+     for PWABuilder/TWA apps).
+When you reach step (a), ask Claude to connect the coin packs.
+
+Never accept payments outside Google Play for an app distributed there —
+Play's rules require Google Play Billing for in-app coins.
