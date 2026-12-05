@@ -399,6 +399,9 @@ const SFX={tap:()=>tone(520,.09,'triangle',.12,1.6),
  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.14,1,i*.12)),
  lose:()=>[392,330,262].forEach((f,i)=>tone(f,.32,'triangle',.13,1,i*.18))};
 document.addEventListener('pointerdown',au,{passive:true});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(state==='play'&&!paused){paused=true;$('pauseB').classList.add('on');showPause()}if(actx&&actx.state==='running')actx.suspend()}
+ else if(actx&&actx.state==='suspended')actx.resume()});
 const MEL=[72,0,76,79,77,0,76,74,72,0,74,76,74,0,71,0,72,0,76,79,81,0,79,77,76,74,72,0,74,71,72,0,
  76,0,77,79,81,0,79,0,77,76,74,0,76,0,72,0,74,0,76,77,79,0,77,76,74,0,72,0,71,0,72,0];
 const BAS=[48,55,52,55,53,57,48,55,48,55,52,55,43,50,47,50,53,60,57,60,48,55,52,55,50,57,53,57,43,50,48,48];
@@ -407,8 +410,8 @@ function mtone(m,t,d,type,v){const o=actx.createOscillator(),g=actx.createGain()
 setInterval(()=>{
  if(!actx||!gM||save.vol.m<=0||state!=='play'||paused||actx.state!=='running'){mNext=0;return}
  const now=actx.currentTime,sd=boss?.15:.19;if(mNext<now)mNext=now+.06;
- while(mNext<now+.3){const m=MEL[mStep%MEL.length];if(m)mtone(boss?m-2:m,mNext,sd*1.6,boss?'square':'triangle',boss?.035:.07);
-  if(mStep%2===0)mtone(BAS[(mStep/2)%BAS.length]-12,mNext,sd*1.8,'sine',.09);
+ while(mNext<now+.3){const m=MEL[mStep%MEL.length];if(m)mtone(boss?m-2:m,mNext,sd*1.05,boss?'square':'triangle',boss?.035:.07);
+  if(mStep%2===0)mtone(BAS[(mStep/2)%BAS.length]-12,mNext,sd*1.9,'sine',.09);
   if(mStep%8===4)mtone(BAS[(mStep/2)%BAS.length]+12,mNext,sd*.6,'square',.018);mStep++;mNext+=sd}
 },90);
 
@@ -543,7 +546,7 @@ function usePower(k,el){
  if(k==='seat'){slotMax++;floatMid('+1 Seat!')}
  renderUI();
 }
-$('pauseB').onclick=()=>{if(state!=='play')return;paused=true;$('pauseB').classList.add('on');showPause()};
+$('pauseB').onclick=()=>{if(state!=='play')return;paused=true;mNext=0;$('pauseB').classList.add('on');showPause()};
 $('spdB').onclick=()=>{speed=speed===1?2:1;$('spdB').classList.toggle('on',speed===2)};
 $('setB').onclick=()=>{if(state==='play'){paused=true;$('pauseB').classList.add('on')}SFX.tap();showSettings(state==='play'?showPause:title)};
 
