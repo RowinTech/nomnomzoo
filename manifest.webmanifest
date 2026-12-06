@@ -1,19 +1,37 @@
 {
-  "name": "Bunny Bites: Fruit Pixel Party",
-  "short_name": "Bunny Bites",
-  "description": "Feed the hungry bunnies and clear the fruit pixel boards!",
+  "name": "NomNomZoo",
+  "short_name": "NomNomZoo",
+  "description": "Feed the cute animals! Endless puzzle levels with 12 animals.",
   "id": "./",
   "lang": "en",
-  "categories": ["games","entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#62b843",
-  "theme_color": "#62b843",
+  "background_color": "#2f9ff2",
+  "theme_color": "#2f9ff2",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

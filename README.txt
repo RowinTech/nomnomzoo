@@ -17,7 +17,7 @@ OPTION A — Install as an app (easiest)
    Netlify gives you a link like https://something.netlify.app
 4. Open that link on your phone in Chrome.
 5. Tap the menu (⋮) → "Install app" (or "Add to Home screen").
-6. Done! Bunny Bites now has its own icon on your home screen,
+6. Done! NomNomZoo now has its own icon on your home screen,
    opens full screen like a normal app, and works offline.
 
 Other free hosts work the same way: GitHub Pages, Cloudflare Pages.
